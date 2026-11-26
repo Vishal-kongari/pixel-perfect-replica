@@ -8,6 +8,13 @@
       "when": 1795429412824,
       "tag": "0000_create_guarded_bankbot_history",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795677289136,
+      "tag": "0001_restrict_bankbot_history_access",
+      "breakpoints": true
     }
   ]
 }
