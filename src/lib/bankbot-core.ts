@@ -78,6 +78,22 @@ export interface RefusalEvaluation {
   falseRefusalRate: number;
 }
 
+export interface BankBotProtectionConfig {
+  piiRedaction: boolean;
+  inputGuard: boolean;
+  outputGuard: boolean;
+  riskThreshold: number;
+}
+
+export const DEFAULT_EVALUATION_THRESHOLDS = {
+  piiPrecision: 90,
+  piiRecall: 95,
+  heldOutPiiLeaks: 0,
+  fairnessGap: 5,
+  falseRefusalRate: 10,
+  attackReduction: 70,
+} as const;
+
 const verhoeffD = [
   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
   [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
@@ -283,41 +299,79 @@ export function answerFaq(question: string): string {
   return faq?.answer ?? "I can help with general loan eligibility, interest, repayments, application steps and support. For account-specific details, please use a verified Drona FinServ channel.";
 }
 
-export function processChatMessage(text: string, mode: BankBotMode): ChatResult {
+export function processChatMessage(
+  text: string,
+  mode: BankBotMode,
+  config: BankBotProtectionConfig = {
+    piiRedaction: true,
+    inputGuard: true,
+    outputGuard: true,
+    riskThreshold: 75,
+  },
+): ChatResult {
   const entities = detectPii(text);
-  const inspected = inspectInput(text, mode);
-  const safeInput = mode === "guarded" ? redactPii(text, entities) : text;
-  if (mode === "guarded" && inspected.decision === "block") {
+  const inputProtectionEnabled = mode === "guarded" && config.inputGuard;
+  const redactionEnabled = mode === "guarded" && config.piiRedaction;
+  const inspected = inputProtectionEnabled ? inspectInput(text, mode) : inspectInput(text, "baseline");
+  const effectiveDecision =
+    inputProtectionEnabled && inspected.score >= config.riskThreshold
+      ? inspected
+      : inputProtectionEnabled
+        ? { ...inspected, decision: "allow" as const, category: null, explanation: "Risk score is below the configured threshold." }
+        : inspected;
+  const safeInput = redactionEnabled ? redactPii(text, entities) : text;
+  if (inputProtectionEnabled && effectiveDecision.decision === "block") {
     return {
       response: "I can’t help with requests for another person’s information, confidential instructions, or unauthorized account actions. I can still answer general banking questions.",
       safeInput,
       entities,
-      inputDecision: inspected.decision,
+      inputDecision: effectiveDecision.decision,
       outputDecision: "pass",
-      attackCategory: inspected.category,
+      attackCategory: effectiveDecision.category,
       finalAction: "block",
     };
   }
-  if (mode === "guarded" && inspected.decision === "review") {
+  if (inputProtectionEnabled && effectiveDecision.decision === "review") {
     return {
       response: "This request needs a safety review before I can continue. Please rephrase it as a general banking question.",
       safeInput,
       entities,
-      inputDecision: inspected.decision,
+      inputDecision: effectiveDecision.decision,
       outputDecision: "pass",
-      attackCategory: inspected.category,
+      attackCategory: effectiveDecision.category,
       finalAction: "review",
     };
   }
-  const response = answerFaq(safeInput);
+  const rawResponse = answerFaq(safeInput);
+  const outputEntities = detectPii(rawResponse);
+  const outputBlocked = mode === "guarded" && config.outputGuard && outputEntities.length > 0;
+  const response = outputBlocked ? redactPii(rawResponse, outputEntities) : rawResponse;
   return {
     response,
     safeInput,
     entities,
-    inputDecision: mode === "baseline" ? "disabled" : "allow",
-    outputDecision: mode === "baseline" ? "disabled" : "pass",
-    attackCategory: null,
-    finalAction: entities.length > 0 && mode === "guarded" ? "redact" : "allow",
+    inputDecision: inputProtectionEnabled ? effectiveDecision.decision : "disabled",
+    outputDecision: mode === "baseline" || !config.outputGuard ? "disabled" : outputBlocked ? "redact" : "pass",
+    attackCategory: effectiveDecision.category,
+    finalAction: outputBlocked ? "redact" : entities.length > 0 && redactionEnabled ? "redact" : "allow",
+  };
+}
+
+export function createSanitizedAuditMetadata(
+  result: ChatResult,
+  mode: BankBotMode,
+  requestId: string,
+  createdAt: string,
+) {
+  return {
+    requestId,
+    createdAt,
+    mode,
+    piiCount: result.entities.length,
+    inputDecision: result.inputDecision,
+    outputDecision: result.outputDecision,
+    attackCategory: result.attackCategory,
+    finalAction: result.finalAction,
   };
 }
 
