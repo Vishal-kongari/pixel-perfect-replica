@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   Activity,
   ArrowDownRight,
@@ -25,7 +25,6 @@ import {
 } from "recharts";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { useBankbot } from "@/components/bankbot/context";
 import { MetricTile, PageHeader, Panel, StateBadge, bankbotHead, formatPercent } from "@/components/bankbot/common";
 import { createEvaluationRun, getDemoMetrics, targetChecks } from "@/components/bankbot/data";
@@ -140,7 +139,7 @@ function OverviewPage() {
           ) : <p className="py-16 text-center text-sm text-muted-foreground">No attack categories in the current history.</p>}
         </Panel>
 
-        <Panel title="Evaluation status" description="Configured targets compared with deterministic demo metrics." action={<Link to="/reports" className="text-xs font-medium text-primary hover:underline">Open reports</Link>}>
+        <Panel title="Evaluation status" description="Configured targets compared with deterministic demo metrics.">
           <div className="divide-y divide-border">
             {checks.map((check) => (
               <div key={check.label} className="flex flex-wrap items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0">
