@@ -54,7 +54,10 @@ export function BankbotProvider({ children }: { children: ReactNode }) {
     setMode: (mode) => setState((current) => ({ ...current, mode })),
     updateConfig: (patch) => {
       const safePatch = bankbotConfigSchema.partial().parse(patch);
-      setState((current) => ({ ...current, config: { ...current.config, ...safePatch } }));
+      setState((current) => ({
+        ...current,
+        config: bankbotConfigSchema.parse({ ...current.config, ...safePatch }),
+      }));
     },
     addAuditEvent: (event) => {
       setState((current) => ({
