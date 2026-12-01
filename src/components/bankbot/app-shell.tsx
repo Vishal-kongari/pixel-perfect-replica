@@ -25,6 +25,11 @@ const navigation = [
   { to: "/security", label: "Security center", icon: ShieldAlert },
   { to: "/pii", label: "PII protection", icon: Fingerprint },
   { to: "/red-team", label: "Red-team testing", icon: Swords },
+  { to: "/fairness", label: "Fairness review", icon: Scale },
+  { to: "/reports", label: "Reports", icon: FileText },
+  { to: "/audit", label: "Audit history", icon: ListChecks },
+  { to: "/configuration", label: "Configuration", icon: Settings2 },
+  { to: "/documentation", label: "Documentation", icon: BookOpen },
 ] as const;
 
 export function AppShell({ children }: { children: React.ReactNode }) {

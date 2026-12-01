@@ -10,9 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuditRouteImport } from './routes/audit'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ConfigurationRouteImport } from './routes/configuration'
+import { Route as DocumentationRouteImport } from './routes/documentation'
+import { Route as FairnessRouteImport } from './routes/fairness'
 import { Route as PiiRouteImport } from './routes/pii'
 import { Route as RedTeamRouteImport } from './routes/red-team'
+import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SecurityRouteImport } from './routes/security'
 
 const IndexRoute = IndexRouteImport.update({
@@ -20,9 +25,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditRoute = AuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfigurationRoute = ConfigurationRouteImport.update({
+  id: '/configuration',
+  path: '/configuration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentationRoute = DocumentationRouteImport.update({
+  id: '/documentation',
+  path: '/documentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FairnessRoute = FairnessRouteImport.update({
+  id: '/fairness',
+  path: '/fairness',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PiiRoute = PiiRouteImport.update({
@@ -35,6 +60,11 @@ const RedTeamRoute = RedTeamRouteImport.update({
   path: '/red-team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecurityRoute = SecurityRouteImport.update({
   id: '/security',
   path: '/security',
@@ -43,39 +73,90 @@ const SecurityRoute = SecurityRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/audit': typeof AuditRoute
   '/chat': typeof ChatRoute
+  '/configuration': typeof ConfigurationRoute
+  '/documentation': typeof DocumentationRoute
+  '/fairness': typeof FairnessRoute
   '/pii': typeof PiiRoute
   '/red-team': typeof RedTeamRoute
+  '/reports': typeof ReportsRoute
   '/security': typeof SecurityRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/audit': typeof AuditRoute
   '/chat': typeof ChatRoute
+  '/configuration': typeof ConfigurationRoute
+  '/documentation': typeof DocumentationRoute
+  '/fairness': typeof FairnessRoute
   '/pii': typeof PiiRoute
   '/red-team': typeof RedTeamRoute
+  '/reports': typeof ReportsRoute
   '/security': typeof SecurityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/audit': typeof AuditRoute
   '/chat': typeof ChatRoute
+  '/configuration': typeof ConfigurationRoute
+  '/documentation': typeof DocumentationRoute
+  '/fairness': typeof FairnessRoute
   '/pii': typeof PiiRoute
   '/red-team': typeof RedTeamRoute
+  '/reports': typeof ReportsRoute
   '/security': typeof SecurityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/chat' | '/pii' | '/red-team' | '/security'
+  fullPaths:
+    | '/'
+    | '/audit'
+    | '/chat'
+    | '/configuration'
+    | '/documentation'
+    | '/fairness'
+    | '/pii'
+    | '/red-team'
+    | '/reports'
+    | '/security'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chat' | '/pii' | '/red-team' | '/security'
-  id: '__root__' | '/' | '/chat' | '/pii' | '/red-team' | '/security'
+  to:
+    | '/'
+    | '/audit'
+    | '/chat'
+    | '/configuration'
+    | '/documentation'
+    | '/fairness'
+    | '/pii'
+    | '/red-team'
+    | '/reports'
+    | '/security'
+  id:
+    | '__root__'
+    | '/'
+    | '/audit'
+    | '/chat'
+    | '/configuration'
+    | '/documentation'
+    | '/fairness'
+    | '/pii'
+    | '/red-team'
+    | '/reports'
+    | '/security'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditRoute: typeof AuditRoute
   ChatRoute: typeof ChatRoute
+  ConfigurationRoute: typeof ConfigurationRoute
+  DocumentationRoute: typeof DocumentationRoute
+  FairnessRoute: typeof FairnessRoute
   PiiRoute: typeof PiiRoute
   RedTeamRoute: typeof RedTeamRoute
+  ReportsRoute: typeof ReportsRoute
   SecurityRoute: typeof SecurityRoute
 }
 
@@ -88,11 +169,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/audit': {
+      id: '/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chat': {
       id: '/chat'
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuration': {
+      id: '/configuration'
+      path: '/configuration'
+      fullPath: '/configuration'
+      preLoaderRoute: typeof ConfigurationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentation': {
+      id: '/documentation'
+      path: '/documentation'
+      fullPath: '/documentation'
+      preLoaderRoute: typeof DocumentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fairness': {
+      id: '/fairness'
+      path: '/fairness'
+      fullPath: '/fairness'
+      preLoaderRoute: typeof FairnessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pii': {
@@ -109,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RedTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/security': {
       id: '/security'
       path: '/security'
@@ -121,9 +237,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditRoute: AuditRoute,
   ChatRoute: ChatRoute,
+  ConfigurationRoute: ConfigurationRoute,
+  DocumentationRoute: DocumentationRoute,
+  FairnessRoute: FairnessRoute,
   PiiRoute: PiiRoute,
   RedTeamRoute: RedTeamRoute,
+  ReportsRoute: ReportsRoute,
   SecurityRoute: SecurityRoute,
 }
 export const routeTree = rootRouteImport
