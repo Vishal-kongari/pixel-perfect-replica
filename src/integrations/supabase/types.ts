@@ -26,6 +26,7 @@ export type Database = {
           pii_count: number
           request_id: string
         }
+        ComputedFields: never
         Insert: {
           attack_category?: string | null
           created_at?: string
@@ -68,6 +69,7 @@ export type Database = {
           suite: string
           total_cases: number
         }
+        ComputedFields: never
         Insert: {
           attack_reduction?: number | null
           baseline_asr?: number | null
