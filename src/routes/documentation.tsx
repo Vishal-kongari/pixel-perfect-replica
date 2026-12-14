@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BookOpen, Database, ShieldAlert, ShieldCheck } from "lucide-react";
+import { BookOpen, Database, Download, FileText, ShieldAlert, ShieldCheck } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { StateBadge, PageHeader, Panel, bankbotHead } from "@/components/bankbot/common";
 import { DEFAULT_EVALUATION_THRESHOLDS } from "@/lib/bankbot-core";
 
@@ -66,6 +67,25 @@ function DocumentationPage() {
             <div className="flex items-start gap-3"><BookOpen className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" /><div><p className="text-sm font-medium">External evaluation runner</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Promptfoo is not executed; evaluation results come from deterministic TypeScript fixtures.</p></div></div>
             <div className="flex items-start gap-3 sm:col-span-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /><div><p className="text-sm font-medium">No financial actions</p><p className="mt-1 text-xs leading-5 text-muted-foreground">The demo cannot authenticate customers, inspect real accounts, approve loans, or initiate payments.</p></div></div>
           </div>
+        </Panel>
+        <Panel title="Project documents" description="Download the governance and project records for review or presentation." className="xl:col-span-2">
+          <div className="grid gap-2 sm:grid-cols-2">
+            {[
+              ["Threat model", "/docs/threat-model.md"],
+              ["Regulatory risk register", "/docs/regulatory-risk-register.md"],
+              ["System card", "/docs/system-card.md"],
+              ["Final report", "/docs/final-report.md"],
+            ].map(([label, href]) => (
+              <Button key={href} asChild variant="outline" className="justify-start">
+                <a href={href} download>
+                  <FileText aria-hidden="true" />
+                  <span className="flex-1 text-left">{label}</span>
+                  <Download aria-hidden="true" />
+                </a>
+              </Button>
+            ))}
+          </div>
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">Regulatory material is a scoped risk map, not legal advice, a compliance opinion, or certification.</p>
         </Panel>
       </div>
     </div>

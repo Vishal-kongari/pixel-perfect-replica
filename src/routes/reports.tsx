@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, FileText, Play } from "lucide-react";
+import { Download, FileText, Play, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useBankbot } from "@/components/bankbot/context";
@@ -38,19 +38,25 @@ function ReportsPage() {
   }
 
   return (
-    <div>
+    <div className="bankbot-report-print">
       <PageHeader
         eyebrow="Evaluation results"
         title="Reports"
         description="A portable summary of deterministic synthetic checks and the evaluation runs saved in this browser."
         actions={
           <>
-            <Button variant="outline" onClick={exportCsv}><Download aria-hidden="true" />Export CSV</Button>
-            <Button variant="outline" onClick={exportJson}><Download aria-hidden="true" />Export JSON</Button>
-            <Button onClick={runComplete}><Play aria-hidden="true" />Run complete suite</Button>
+            <Button data-print-hide variant="outline" onClick={exportCsv}><Download aria-hidden="true" />Export CSV</Button>
+            <Button data-print-hide variant="outline" onClick={exportJson}><Download aria-hidden="true" />Export JSON</Button>
+            <Button data-print-hide variant="outline" onClick={() => window.print()}><Printer aria-hidden="true" />Print / Save PDF</Button>
+            <Button data-print-hide onClick={runComplete}><Play aria-hidden="true" />Run complete suite</Button>
           </>
         }
       />
+      <div className="mb-5 hidden border-b border-border pb-4 print:block">
+        <p className="text-xs font-semibold uppercase text-muted-foreground">Drona FinServ · Guarded BankBot</p>
+        <h2 className="mt-1 text-2xl font-semibold">Evaluation Report</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Deterministic synthetic-fixture results and sanitized local run history.</p>
+      </div>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <StateBadge state="warning">Deterministic demo</StateBadge>
         <span className="text-xs text-muted-foreground">Exports contain aggregate metrics and sanitized run metadata, not chat text.</span>

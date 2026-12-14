@@ -159,3 +159,42 @@
     color: var(--color-foreground);
   }
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  body:has(.bankbot-report-print) {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  body:has(.bankbot-report-print) .bankbot-app-shell {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  body:has(.bankbot-report-print) .bankbot-app-shell > aside,
+  body:has(.bankbot-report-print) .bankbot-app-shell > div > header,
+  body:has(.bankbot-report-print) .bankbot-app-shell > div > footer,
+  .bankbot-report-print [data-print-hide] {
+    display: none !important;
+  }
+
+  body:has(.bankbot-report-print) .bankbot-app-shell main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .bankbot-report-print [data-slot="card"] {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .bankbot-report-print a {
+    color: inherit;
+  }
+}

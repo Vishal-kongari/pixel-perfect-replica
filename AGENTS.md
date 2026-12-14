@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep BankBot modules as separate TanStack file routes under the shared root shell so every section has a direct URL and unique page metadata.
+- Keep capstone source notes under `public/docs` and link them from Documentation so they are available in the repository and running demo.
+- Pin Bun in GitHub Actions and install from the frozen lockfile so secret-free tests and lint checks are reproducible.

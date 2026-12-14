@@ -37,7 +37,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+    <div className="bankbot-app-shell min-h-screen bg-background text-foreground lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <aside className="hidden min-h-screen border-r border-border bg-card lg:flex lg:flex-col">
         <Brand />
         <nav aria-label="Main navigation" className="flex-1 space-y-1 px-3 py-5">
